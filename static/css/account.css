@@ -1,0 +1,183 @@
+body{
+    background-color: #131418;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+button{
+    background: #131418;
+    color: #FF5158;
+
+    padding: 13px 32px;
+    border: none;
+    border-radius: 999px;
+
+    font-family:'Times New Roman', Times, serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow:
+        5px 5px 12px #090a0d,
+        -5px -5px 12px #1d1e24;
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+button:hover{
+    transform: translateY(-1px);
+}
+
+button:active{
+    transform: translateY(0);
+    box-shadow:
+        inset 4px 4px 8px #090a0d,
+        inset -4px -4px 8px #1d1e24;
+}
+
+input{
+    background-color: #131418;
+    color: #D8D9E0;
+
+    border: 1px solid #33343B;
+    border-radius: 20px;
+    
+    width: 230px;
+    height: 14px;
+    padding: 10px;
+}
+
+input:focus{
+    outline: none;
+}
+
+input::placeholder{
+    color: #9296A5;
+}
+
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #131418 inset;
+    -webkit-text-fill-color: #D8D9E0;
+}
+
+.accounts{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: #D8D9E0;
+    border-radius: 20px;
+    box-shadow:
+        5px 5px 15px #090a0d,
+        -5px -5px 15px #1d1e24;
+
+    width: 800px;
+    margin-top: 50px;
+    padding: 15px 30px 30px 30px;
+}
+
+.accounts section{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.accounts div{
+    display: flex;
+    justify-content: space-between;
+    
+    width: 100%;
+}
+
+p{
+    color: #A4A5AF;
+}
+
+.accounts section div button{
+    font-size: 16px;
+    border-radius: 8px;
+    
+    
+    padding: 9px;
+    width: 45px;
+    height: 40px;
+}
+
+.accounts form{
+    display: none;
+    gap: 10px;
+}
+
+.accounts form .tick{
+    background-color: #203A2E;
+    color: #6EE7A0;
+}
+
+.accounts form .cross{
+    background-color: #3A2025;
+    color: #FF777D;
+}
+
+.logout{
+    align-self: flex-start;
+    margin-top: 20px;
+}
+
+hr{
+    width: 750px;
+    margin-top: 10px;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.r-button{
+    position: absolute;
+    top: 45%;
+    right: 5px;
+}
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-box {
+    background: #131418;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #333;
+}
+
+.popup-buttons{
+    display: flex;
+    gap:20px;
+}
+
+#popup-message {
+    margin-bottom: 20px;
+    font-family: "Inter", sans-serif;
+}

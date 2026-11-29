@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/css/transactions.css">
+</head>
+<body>
+
+    <h1>Transactions</h1>
+    
+    <button type="button" id="filter-button" class="filt-open">Filters?</button>
+        
+    <div class="filter-overlay" id="filter-overlay">
+    <form id="filter-form" class="filter-form">
+
+        <h2>Filter</h2>
+        <button type="button" id="close-filter" class="close-filt">✕</button>
+
+        <div class="filt-date">
+        <div> 
+        <label for="from-date">From-date:</label>
+        <input type="date" id="from-date">
+        </div>
+
+        <div>
+        <label for="to-date">to-date:</label>
+        <input type="date" id="to-date">
+        </div>
+        </div> 
+
+        <br><br>
+         
+        <div class="filt-category">  
+        <label for="filter-category">category:</label>
+        <input type="text" id="filter-category">
+        </div>
+
+
+        <br><br>
+        
+        <div class="filt-description"> 
+        <label for="filter-description">description:</label>
+        <input type="text" id="filter-description">
+        </div> 
+
+        <br><br>
+         
+
+        <div class="filt-amount">
+        <div>
+        <label for="min-amount">min-amount:</label>
+        <input type="number" id="min-amount" min="0" step="0.01">
+        </div>
+
+        <div>
+        <label for="max-amount">max-amount:</label>
+        <input type="number" id="max-amount" min="0" step="0.01">
+        </div>
+        </div>
+        <br><br>
+        
+        <div class="filt-month">
+        <label for="filter-month">Month:</label>
+        <select id="filter-month" class="filti-month">
+            <option value="">month</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+        </select>
+        </div>
+        <br><br>
+
+        <button type="submit" class="apply-filt">Apply Filters</button>
+    </form>
+    </div>
+
+    <div class="update-overlay" id="update-overlay">
+    <form id="update-form" class="update-form">
+         
+        <h3>UPDATE EXPENSE</h3>
+
+        <button type="button" id="cancel-update" class="close-update">✕</button>
+
+        <input type="hidden" id="update-id">
+    
+        <div class="updt-amount">
+        <label for="update-amount">amount:</label>
+        <input id="update-amount" type="number" min="0.01" step="0.01">
+        </div>
+
+        <br><br>
+
+        <div class="updt-category"> 
+        <label for="update-category">category:</label>
+        <input id="update-category" type="text">
+        </div>
+
+        <br><br>
+
+        <div class="updt-description">
+        <label for="update-description">description:</label>
+        <input id="update-description" type="text">
+        </div>
+
+        <br><br>
+
+        <div class="updt-date">
+        <label for="update-date">date:</label>
+        <input id="update-date" type="date">
+        </div>
+
+        <br><br>
+        
+        <button type="submit" class="update-btn">Save changes</button>
+        
+    </form>
+    </div>
+    
+    <h2>History</h2>
+
+    <div class="card-holder" id="card-holder"></div>
+     
+    <button type="button" onclick="window.location.replace('/home')" class="l-button">←</button>
+
+    <div id="popup-overlay" class="popup-overlay">
+    <div class="popup-box">
+        <p id="popup-message" class="popup-message"></p>
+        <div class="popup-buttons">
+            <button type="button" id="popup-cancel" class="popup-button">Cancel</button>
+            <button type="button" id="popup-button" class="popup-button">OK</button>
+        </div>
+    </div>
+</div>
+
+    <script src="/static/js/transactions.js"></script> <!-- altrernate - flask jinja dynamic template { url_for('static', filename='script.js') }} -->
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/css/account.css">
+</head>
+<body>
+
+    <h1>ACCOUNT</h1>
+
+    <div class="accounts">
+        <section class="username">
+
+        <h2>USERNAME</h2>
+
+        <div class="e-user">
+
+            <p id ="username"></p>
+            <button id="edit-username-button">✎</button>
+            <form id="edit-username" class="edit-username" hidden>
+                <input type="text" name="username" placeholder="New Username" spellcheck="false" required>
+                <button type="submit" class="tick">✓</button>
+                <button type="button" id="cancel-username" class="cross">✕</button>  
+            </form>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="email">
+
+        <h2>EMAIL</h2>
+
+        <div class="e-email">
+
+            <p id="email"></p>
+            <button id="edit-email-button">✎</button>
+            <form id="edit-email" class="edit-email" hidden>
+                <input type="email" name="email" placeholder="New Email" spellcheck="false" required>
+                <button type="submit" class="tick">✓</button>
+                <button type="button" id="cancel-email" class="cross">✕</button>
+            </form>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="password">
+
+        <h2>PASSWORD</h2>
+
+        <div class="e-password">
+
+            <p id="password">******</p>
+            <button id="edit-password-button">✎</button>
+            <form id="edit-password" class="edit-password" hidden>
+                <input type="password" name="current-password" placeholder="Current Password" required>
+                <input type="password" name="new-password" placeholder="New Password" required>
+                <button type="submit" class="tick">✓</button>
+                <button type="button" id="cancel-password" class="cross">✕</button>
+            </form>
+        </div>
+    </section>
+
+    <hr>
+
+    <button type="button" id="logout" class="logout">Logout</button>
+    
+    </div>
+
+    <button onclick="window.location.replace('/home')" class="r-button">→</button>
+
+     <div id="popup-overlay" class="popup-overlay">
+        <div class="popup-box">
+            <p id="popup-message" class="popup-message"></p>
+            <div class="popup-buttons"> 
+            <button type="button" id="popup-cancel" class="popup-button">Cancel</button>
+            <button type="button" id="popup-button" class="popup-button">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/account.js"></script>
+</body>
+</html>
