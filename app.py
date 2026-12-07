@@ -9,8 +9,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from psycopg2.errors import UniqueViolation
 from datetime import date, timedelta
 import time
-from email.message import EmailMessage
-import smtplib
+import requests
 
 load_dotenv()
 
@@ -84,29 +83,63 @@ def register_page():
     
     return {"message" : "OTP sent successfully"}, 200
 
-# send otp to email logic
+# render doesnt allow port 25 to send mail
+# def send_otp(to_email):
+#     otp = str(random.randint(100000, 999999))
+#     message = EmailMessage()
+
+#     message["Subject"] = "Expense Tracker OTP"
+#     message["From"] = os.environ["SMTP_EMAIL"]
+#     message["To"] = to_email
+
+#     message.set_content(
+#         f"Your OTP is {otp}.\n"
+#         "OTP is valid for 5 minutes.\n"
+#         "Ignore if you did not request."
+#     )
+
+#     with smtplib.SMTP("smtp.gmail.com", 587) as server:
+#         server.starttls()
+#         server.login(
+#             os.environ["SMTP_EMAIL"],
+#             os.environ["SMTP_APP_PASSWORD"]
+#         )
+#         server.send_message(message)
+#     return otp
+
+# send otp logic via mail
 def send_otp(to_email):
     otp = str(random.randint(100000, 999999))
-    message = EmailMessage()
 
-    message["Subject"] = "Expense Tracker OTP"
-    message["From"] = os.environ["SMTP_EMAIL"]
-    message["To"] = to_email
+    url = "https://api.resend.com/emails"
 
-    message.set_content(
-        f"Your OTP is {otp}.\n"
-        "OTP is valid for 5 minutes.\n"
-        "Ignore if you did not request."
+    headers = {
+        "Authorization": f"Bearer {os.environ['RESEND_API_KEY']}",
+        "Content-Type": "application/json"
+    }
+
+    payload = {
+        "from": os.environ["RESEND_FROM_EMAIL"],
+        "to": [to_email],
+        "subject": "Expense Tracker OTP",
+        "text": (
+            f"Your OTP is {otp}.\n"
+            "OTP is valid for 5 minutes.\n"
+            "Ignore if you did not request."
+        )
+    }
+
+    response = requests.post(
+        url,
+        headers=headers,
+        json=payload,
+        timeout=15
     )
 
-    with smtplib.SMTP("smtp.gmail.com", 587) as server:
-        server.starttls()
-        server.login(
-            os.environ["SMTP_EMAIL"],
-            os.environ["SMTP_APP_PASSWORD"]
-        )
-        server.send_message(message)
+    response.raise_for_status()
+
     return otp
+
 
 # OTP verification logic
 @app.route("/verifyOTP", methods=["GET","POST"])
